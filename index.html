@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Kamaluddin Rahmat | CV dan Portofolio</title>
+<meta name="description" content="CV dan portofolio Muhammad Kamaluddin Rahmat, mahasiswa Komunikasi dan Penyiaran Islam.">
+<script>/* Pilih tema sebelum halaman tampil, supaya tidak berkedip */
+(function(){var t;try{t=localStorage.getItem('tema')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';
+document.documentElement.dataset.tema=t})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. WARNA: tema TERANG (dasar, juga dipakai saat cetak) ===== */
+:root,html[data-tema="terang"]{
+  --bg:#F7EED8; --surface:#FFFDF6; --text:#2A4343; --muted:#646756; --line:#E2D8BC; --line2:#C8C2A4;
+  --accent:#D35E36;        /* oranye: matahari dan garis aksen */
+  --link:#2F5E58; --link-hover:#A84A28;
+  --hero-bg:#D6D9B8;       /* sage */
+  --hero-text:#2A4343; --hero-muted:#354E4C; --circle:#D35E36; --ring:#2A4343; --foto-border:#2A4343;
+  --btn-bg:#2A4343; --btn-fg:#F7EED8; --hov-bg:#A84A28; --hov-fg:#fff;
+  --g-bg:#ECE4CC; --ph1:#D5D7B8; --ph2:#F1D49A; --ph3:#EBB89E;
+  --chip1:rgba(65,107,102,.16); --chip2:rgba(211,94,54,.18);
+  --tile:#FFFDF6; --tip-bg:#2A4343; --tip-fg:#F7EED8;
+  color-scheme:light;
+}
+/* ===== 2. WARNA: tema GELAP (hanya di layar) ===== */
+@media screen{
+html[data-tema="gelap"]{
+  --bg:#1C2F2F; --surface:#2A4343; --text:#F7EED8; --muted:#D6D9B8; --line:rgba(247,238,216,.16); --line2:rgba(247,238,216,.3);
+  --accent:#D35E36;
+  --link:#F1D49A; --link-hover:#fff;
+  --hero-bg:#2A4343;
+  --hero-text:#F7EED8; --hero-muted:#D6D9B8; --circle:#D35E36; --ring:#D6D9B8; --foto-border:#F1D49A;
+  --btn-bg:#F1D49A; --btn-fg:#1C2F2F; --hov-bg:#E9855F; --hov-fg:#1C2F2F;
+  --g-bg:#162626; --ph1:#2A4343; --ph2:#416B66; --ph3:#646756;
+  --chip1:rgba(214,217,184,.18); --chip2:rgba(211,94,54,.32);
+  --tile:#FFFDF6; --tip-bg:#F1D49A; --tip-fg:#1C2F2F;
+  color-scheme:dark;
+}}
+:root{
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--f-body)}
+a{color:var(--link)}
+a:hover{color:var(--link-hover)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.print-only{display:none}
+
+/* ===== 3. TOMBOL ===== */
+.btn{display:inline-block;font:600 .95rem var(--f-body);padding:.6rem 1.2rem;border-radius:6px;border:2px solid currentColor;background:transparent;color:var(--hero-text);text-decoration:none;cursor:pointer;list-style:none}
+.btn::-webkit-details-marker{display:none}
+.btn.isi{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.btn:hover{background:var(--hov-bg);border-color:var(--hov-bg);color:var(--hov-fg)}
+.ikon{width:42px;height:42px;border-radius:50%;border:2px solid currentColor;background:transparent;color:var(--hero-text);display:grid;place-items:center;cursor:pointer;padding:0}
+.ikon:hover{background:var(--hov-bg);border-color:var(--hov-bg);color:var(--hov-fg)}
+.ikon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-tema="gelap"] .i-bulan,html:not([data-tema="gelap"]) .i-matahari{display:none}
+
+/* ===== 4. HERO (jadi kop CV saat dicetak) ===== */
+.hero{position:relative;background:var(--hero-bg);color:var(--hero-text);padding:5rem 1.5rem 6rem}
+.dekor{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dekor::before{content:"";position:absolute;right:-110px;top:-100px;width:380px;height:380px;border-radius:50%;background:var(--circle)}
+.dekor::after{content:"";position:absolute;right:-170px;top:-160px;width:500px;height:500px;border-radius:50%;border:1.5px solid var(--ring)}
+.alat{position:absolute;top:1rem;right:1rem;z-index:4;display:flex;gap:.5rem}
+.hero-isi{position:relative;z-index:3;max-width:1000px;margin:0 auto;display:flex;gap:2rem;align-items:center}
+.foto{width:128px;height:128px;border-radius:14px;object-fit:cover;flex:none;border:3px solid var(--foto-border)}
+h1{font:800 clamp(2.2rem,6vw,3.8rem)/1.05 var(--f-head);margin:0;max-width:14ch}
+.jabatan{margin:.8rem 0 1.5rem;font-size:1.1rem;max-width:42ch;color:var(--hero-muted)}
+.aksi{display:flex;flex-wrap:wrap;gap:.6rem}
+@media (max-width:560px){.hero-isi{flex-direction:column;align-items:flex-start}}
+.ekspor{position:relative}
+.ekspor summary::after{content:" \25BE"}
+.menu{position:absolute;top:calc(100% + .4rem);left:0;min-width:230px;background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:.4rem;display:grid;gap:.15rem}
+.menu button{font:600 .92rem var(--f-body);text-align:left;padding:.55rem .75rem;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.menu button:hover{background:var(--chip2)}
+
+/* ===== 5. CV ===== */
+#cv{max-width:1000px;margin:-3rem auto 0;position:relative;z-index:2;padding:0 1rem 4rem}
+.halaman{background:var(--surface);display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);border-radius:8px}
+.samping{padding:2rem 1.5rem;border-right:1px solid var(--line)}
+.utama{padding:2rem 2.5rem 1rem 2rem}
+@media (max-width:760px){.halaman{grid-template-columns:1fr}.samping{border-right:0;border-bottom:1px solid var(--line)}.utama{padding:1.5rem}}
+h2{font:700 1.3rem var(--f-head);margin:0 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--accent)}
+.samping h2{font-size:1.05rem}
+.blok{margin-bottom:2rem}
+.item{margin-bottom:1.3rem;max-width:68ch}
+.item header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.item h3{font:600 1.05rem var(--f-body);margin:0}
+.waktu{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.meta{margin:0 0 .3rem;color:var(--muted)}
+.item p{margin:.2rem 0}
+.poin{margin:.3rem 0 0;padding-left:1.1rem}
+.poin li{margin-bottom:.2rem}
+.daftar{list-style:none;margin:0;padding:0}
+.daftar li{margin-bottom:.5rem;overflow-wrap:anywhere}
+.chip{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0;padding:0}
+.chip li{background:var(--chip1);padding:.1rem .6rem;border-radius:4px;font-size:.9rem}
+.chip li:nth-child(even){background:var(--chip2)}
+
+/* ===== 6. PORTOFOLIO: galeri masonry ===== */
+#portofolio{background:var(--g-bg);padding:4.5rem 1rem 3rem}
+.wadah{max-width:1000px;margin:0 auto}
+#portofolio h2{font-size:2.2rem;border:0;margin-bottom:.4rem}
+.intro{color:var(--muted);margin:0 0 1.5rem;max-width:55ch}
+#filter{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.75rem}
+#filter button{font:600 .9rem var(--f-body);padding:.3rem .9rem;border:1.5px solid var(--link);border-radius:99px;background:transparent;color:var(--link);cursor:pointer}
+#filter button[aria-pressed="true"]{background:var(--link);color:var(--g-bg)}
+.galeri{column-count:3;column-gap:1.25rem}
+@media (max-width:820px){.galeri{column-count:2}}
+@media (max-width:480px){.galeri{column-count:1}}
+.karya{break-inside:avoid;margin:0 0 1.5rem}
+.karya[data-rasio="kotak"]{--r:1/1}
+.karya[data-rasio="tinggi"]{--r:3/4}
+.karya[data-rasio="poster"]{--r:2/3}
+.karya[data-rasio="lebar"]{--r:4/3}
+.karya[data-rasio="asli"]{--r:auto}
+.gambar{display:block;width:100%;aspect-ratio:var(--r,1/1);object-fit:cover;border-radius:6px}
+.ph{background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 8px,transparent 8px 16px),var(--ph1)}
+.karya:nth-child(3n+2) .ph{background-color:var(--ph2)}
+.karya:nth-child(3n) .ph{background-color:var(--ph3)}
+.karya h3{font:700 1.05rem var(--f-head);margin:.6rem 0 .15rem}
+.karya p{margin:0;color:var(--muted);font-size:.92rem}
+.tag{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.45rem 0;padding:0}
+.tag li{border:1px solid var(--line2);color:var(--muted);padding:0 .5rem;border-radius:4px;font-size:.8rem}
+.link{font-weight:600;font-size:.92rem}
+@media screen{.karya.sembunyi{display:none}}
+footer{margin-top:2rem;color:var(--muted);font-size:.9rem}
+
+/* ===== TOOLS (logo; nama muncul saat hover) ===== */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;list-style:none;margin:0;padding:0}
+.app{position:relative;aspect-ratio:1;border-radius:8px;background:var(--tile);border:1px solid var(--line2);display:grid;place-items:center}
+.app img{width:56%;height:56%;object-fit:contain}
+.app .ini{font:800 .8rem var(--f-head);color:#2A4343}
+.app::after{content:attr(data-nama);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--tip-bg);color:var(--tip-fg);padding:.2rem .55rem;border-radius:4px;font-size:.78rem;white-space:nowrap;opacity:0;pointer-events:none;z-index:6}
+.app:nth-child(4n+1)::after{left:0;transform:none}
+.app:nth-child(4n)::after{left:auto;right:0;transform:none}
+.app:hover::after,.app:focus::after{opacity:1}
+
+/* ===== 7. QR CODE ===== */
+dialog{border:0;border-radius:12px;padding:1.5rem;background:var(--surface);color:var(--text);width:min(320px,90vw);text-align:center}
+dialog::backdrop{background:rgba(14,26,26,.7)}
+dialog h3{font:700 1.2rem var(--f-head);margin:0 0 .8rem}
+.qr{width:220px;height:220px;display:block;margin:0 auto .8rem;border-radius:8px;background:#fff}
+dialog p{margin:.2rem 0 1rem;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+dialog .btn{color:var(--text);margin:0 .2rem}
+dialog .btn.isi{color:var(--btn-fg)}
+
+/* ===== 8. VERSI CETAK / PDF (A4) ===== */
+@page{size:A4;margin:10mm}
+@media print{
+  body{background:#fff;font-size:9.5pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero{background:none;color:var(--text);padding:5mm 0;border-top:3mm solid var(--accent)}
+  .dekor,.alat,.aksi,.web-only,dialog,[data-cetak="sembunyi"]{display:none!important}
+  .print-only{display:block}
+  .hero-isi{max-width:none;gap:6mm}
+  .foto{width:30mm;height:30mm;border:.8mm solid var(--accent);border-radius:3mm}
+  h1{font-size:23pt;max-width:none}
+  .jabatan{font-size:10.5pt;margin:1.5mm 0 0;max-width:none}
+  #cv{margin:0;padding:0;max-width:none}
+  .halaman{grid-template-columns:56mm 1fr;border:0;border-radius:0;background:none}
+  .samping{background:#F0EFE0;border:0;padding:5mm}
+  .utama{padding:0 0 0 7mm}
+  h2{font-size:11pt;margin-bottom:2.5mm;break-after:avoid}
+  .blok{margin-bottom:4.5mm}
+  .item{margin-bottom:3mm;break-inside:avoid;max-width:none}
+  a{color:var(--text);text-decoration:none}
+  .link::after{content:" (" attr(href) ")";font-weight:400;font-size:8pt;color:var(--muted);word-break:break-all}
+  .apps{grid-template-columns:repeat(3,1fr);gap:2.5mm 1.5mm}
+  .app{aspect-ratio:auto;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1mm}
+  .app img,.app .ini{width:9mm;height:9mm;padding:1.3mm;background:var(--tile);border:.2mm solid var(--line2);border-radius:1.5mm;display:grid;place-items:center}
+  .app::after,.app:nth-child(4n+1)::after,.app:nth-child(4n)::after{position:static;transform:none;opacity:1;background:none;color:var(--muted);font-size:6.5pt;padding:0;white-space:normal;text-align:center;line-height:1.2}
+  /* Mode cetak: default = CV saja. Tombol "Simpan PDF" mengatur data-mode di <body>. */
+  #portofolio{display:none}
+  body[data-mode="porto"] #cv{display:none}
+  body[data-mode="porto"] #portofolio,body[data-mode="semua"] #portofolio{display:block;background:none;padding:0}
+  body[data-mode="semua"] #portofolio{break-before:page}
+  #portofolio h2{font-size:14pt}
+  .galeri{column-count:2}
+  /* Pemadatan agar kop + CV muat 1 halaman A4 */
+  body{font-size:9pt;line-height:1.35}
+  .hero{padding:4mm 0;border-top-width:2.5mm;break-after:avoid}
+  .foto{width:26mm;height:26mm}
+  h1{font-size:21pt}
+  .jabatan{font-size:10pt}
+  .halaman{break-inside:auto}
+  .samping{padding:4mm}
+  .blok{margin-bottom:3.5mm}
+  .item{margin-bottom:2.5mm}
+  h2{font-size:10.5pt;margin-bottom:2mm;padding-bottom:1mm}
+  .samping h2{font-size:10pt}
+  .poin{margin-top:.8mm;padding-left:4mm}
+  .poin li{margin-bottom:.4mm}
+  .daftar li{margin-bottom:1.2mm}
+  .chip li{padding:0 1.8mm;font-size:8.5pt}
+}
+</style>
+</head>
+<body>
+
+<!-- ================== HERO ================== -->
+<header class="hero">
+  <div class="dekor"></div>
+
+  <div class="alat web-only">
+    <button class="ikon" type="button" id="btn-qr" aria-label="Tampilkan QR Code" title="QR Code">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4M20 17v.01"/></svg>
+    </button>
+    <button class="ikon" type="button" id="btn-tema" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-bulan" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="i-matahari"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+    </button>
+  </div>
+
+  <div class="hero-isi">
+    <!-- Ganti src dengan fotomu, misalnya src="gambar/foto.jpg" -->
+    <img class="foto" alt="Foto Muhammad Kamaluddin Rahmat" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%232A4343'/%3E%3Ccircle cx='48' cy='38' r='16' fill='%23F1D49A'/%3E%3Cpath d='M16 96c4-22 18-30 32-30s28 8 32 30z' fill='%23F1D49A'/%3E%3C/svg%3E">
+    <div>
+      <h1>Muhammad Kamaluddin Rahmat</h1>
+      <p class="jabatan">Mahasiswa Komunikasi dan Penyiaran Islam. Mencari magang di bidang media dan konten.</p>
+      <div class="aksi web-only">
+        <a class="btn isi" href="#portofolio">Lihat portofolio</a>
+        <details class="ekspor">
+          <summary class="btn">Simpan PDF</summary>
+          <div class="menu">
+            <button type="button" data-mode="cv">CV saja</button>
+            <button type="button" data-mode="porto">Portofolio saja</button>
+            <button type="button" data-mode="semua">CV dan portofolio</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================== SECTION 1: CV ================== -->
+<section id="cv">
+<main class="halaman">
+
+<aside class="samping">
+  <section class="blok">
+    <h2>Kontak</h2>
+    <ul class="daftar">
+      <li>Kabupaten Sukabumi, Jawa Barat</li>
+      <li><a href="mailto:muhammadkamaluddinrahmat@gmail.com">muhammadkamaluddinrahmat@gmail.com</a></li>
+      <li class="print-only">081318054718</li>
+      <li><a href="https://www.linkedin.com/in/kamalra">linkedin.com/in/kamalra</a></li>
+      <!-- <li><a href="https://github.com/username">github.com/username</a></li> -->
+    </ul>
+  </section>
+  <section class="blok">
+    <h2>Keahlian</h2>
+    <ul class="chip">
+      <li>Ilustrasi digital</li>
+      <li>Konten media sosial</li>
+      <li>Penulisan berita</li>
+      <li>Desain visual</li>
+      <li>Pengelolaan website</li>
+      <li>Bahasa Arab</li>
+      <!-- TAMBAH: <li>Nama keahlian</li> -->
+    </ul>
+  </section>
+  <!-- TOOLS: ini CONTOH. Hapus yang tidak kamu kuasai, tambah lewat salin satu <li>.
+       Logo dari Simple Icons: https://cdn.simpleicons.org/NAMA (cari nama di simpleicons.org).
+       Pakai logo sendiri: ganti src jadi gambar/logo/nama.svg. data-nama = teks yang muncul saat hover. -->
+  <section class="blok">
+    <h2>Tools</h2>
+    <ul class="apps">
+      <li class="app" data-nama="Figma" tabindex="0"><img src="https://cdn.simpleicons.org/figma" alt="Figma"></li>
+      <li class="app" data-nama="Canva" tabindex="0"><img src="https://cdn.simpleicons.org/canva" alt="Canva"></li>
+      <li class="app" data-nama="Photoshop" tabindex="0"><img src="https://cdn.simpleicons.org/adobephotoshop" alt="Photoshop"></li>
+      <li class="app" data-nama="Illustrator" tabindex="0"><img src="https://cdn.simpleicons.org/adobeillustrator" alt="Illustrator"></li>
+      <li class="app" data-nama="CapCut" tabindex="0"><img src="https://cdn.simpleicons.org/capcut" alt="CapCut"></li>
+      <li class="app" data-nama="WordPress" tabindex="0"><img src="https://cdn.simpleicons.org/wordpress" alt="WordPress"></li>
+      <li class="app" data-nama="Elementor" tabindex="0"><img src="https://cdn.simpleicons.org/elementor" alt="Elementor"></li>
+      <li class="app" data-nama="n8n" tabindex="0"><img src="https://cdn.simpleicons.org/n8n" alt="n8n"></li>
+      <li class="app" data-nama="Claude" tabindex="0"><img src="https://cdn.simpleicons.org/claude" alt="Claude"></li>
+    </ul>
+  </section>
+  <section class="blok">
+    <h2>Bahasa</h2>
+    <ul class="daftar">
+      <li>Indonesia (bahasa ibu)</li>
+      <li>Arab (kerja profesional)</li>
+      <li>Inggris (kerja terbatas)</li>
+    </ul>
+  </section>
+  <section class="blok">
+    <h2>Sertifikasi</h2>
+    <ul class="daftar">
+      <li>Claude 101</li>
+      <li>AI dan Otomasi dengan n8n</li>
+      <li>Virtual Assistant</li>
+      <li>AI Agent dengan Claude AI</li>
+      <li>Full Learning Path: Artificial Intelligence, Professional Skill</li>
+    </ul>
+  </section>
+</aside>
+
+<div class="utama">
+  <section class="blok">
+    <h2>Profil</h2>
+    <p>Mahasiswa Komunikasi dan Penyiaran Islam yang belajar secara paralel di kampus dan secara mandiri di bidang pengembangan web, otomasi AI, dan pemasaran digital. Memimpin Divisi Media dan Pers kampus selama satu periode penuh: memproduksi konten, meliput acara, dan mengelola situs web serta media sosial resmi. Ingin menjadi penghubung antara kebutuhan lembaga dakwah dan pendidikan dengan teknologi, tanpa kehilangan konteks keislaman.</p>
+  </section>
+
+  <!-- PENGALAMAN: salin satu <article class="item"> utuh untuk menambah. Tulis hasil dengan angka bila ada. -->
+  <section class="blok">
+    <h2>Pengalaman</h2>
+
+    <article class="item">
+      <header><h3>Kepala Divisi Media dan Pers</h3><span class="waktu">Agu 2025 - Jul 2026</span></header>
+      <p class="meta">Institut Muslim Cendekia (IMC), Sukabumi</p>
+      <ul class="poin">
+        <li>Memimpin manajemen organisasi serta strategi peliputan dan produksi konten selama satu periode penuh.</li>
+        <li>Mengarahkan tim memproduksi konten media sosial (artikel, grafis, video) yang sesuai identitas merek kampus.</li>
+        <li>Mengoordinasikan liputan acara dan penulisan berita untuk kanal resmi kampus.</li>
+        <li>Mengelola media sosial dan situs web kampus sebagai kanal komunikasi utama.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <header><h3>Sekretaris Divisi Media dan Pers</h3><span class="waktu">Jan 2025 - Jul 2025</span></header>
+      <p class="meta">Institut Muslim Cendekia (IMC), Sukabumi</p>
+      <ul class="poin">
+        <li>Mengelola administrasi dan dokumentasi kegiatan divisi.</li>
+        <li>Membuat konten media sosial (grafis dan video), meliput acara, dan menulis berita untuk situs resmi.</li>
+        <li>Ikut mengelola situs web kampus sebagai kanal informasi utama.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <header><h3>Staf Divisi IT, Perpustakaan</h3><span class="waktu">Agu 2022 - Jul 2023</span></header>
+      <p class="meta">Institut Muslim Cendekia (IMC), Sukabumi</p>
+      <ul class="poin">
+        <li>Mengelola sistem katalog buku dan data pengunjung perpustakaan.</li>
+        <li>Membangun dan merawat website perpustakaan, serta membuat materi visual dan surat organisasi.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <header><h3>Manajer Teknologi Informasi</h3><span class="waktu">Agu 2018 - Jul 2019</span></header>
+      <p class="meta">SMANCIS Student Company 5, Kabupaten Bandung Barat</p>
+      <ul class="poin">
+        <li>Mendesain poster, spanduk, brosur, kemasan produk, dan presentasi untuk operasional dan pemasaran.</li>
+        <li>Mengelola website dan media sosial perusahaan siswa.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="blok">
+    <h2>Pendidikan</h2>
+    <article class="item">
+      <header><h3>S1 Ilmu Sosial, Komunikasi dan Penyiaran Islam</h3><span class="waktu">2022 - 2027</span></header>
+      <p class="meta">Institut Muslim Cendekia (IMC)</p>
+    </article>
+  </section>
+</div>
+
+</main>
+</section>
+
+<!-- ================== SECTION 2: PORTOFOLIO ==================
+     Tambah karya: salin satu <figure class="karya"> utuh.
+     UKURAN gambar (pilih salah satu):
+       data-rasio="kotak | tinggi | poster | lebar"  -> bentuk siap pakai (gambar dipotong rapi)
+       style="--r:5/4" pada <figure>                 -> rasio bebas, tulis lebar/tinggi apa saja (mis. 16/9)
+       data-rasio="asli"                             -> gambar apa adanya, tanpa dipotong (hanya untuk <img>)
+     LEBAR kolom otomatis: 3 kolom di desktop, 2 di tablet, 1 di HP.
+     data-tag: kategori, pisahkan dengan spasi (pakai - untuk kata ganda)
+     Ganti placeholder: ubah <div class="gambar ph"></div> menjadi
+       <img class="gambar" src="gambar/nama-file.jpg" alt="Deskripsi gambar"> -->
+<section id="portofolio">
+<div class="wadah">
+  <h2>Portofolio</h2>
+  <p class="intro">Poster, desain, dan proyek web yang pernah kukerjakan.</p>
+  <div id="filter" class="web-only" aria-label="Filter portofolio"></div>
+
+  <div class="galeri">
+
+    <figure class="karya" data-rasio="poster" data-tag="poster desain">
+      <div class="gambar ph"></div>
+      <figcaption><h3>Judul Poster</h3><p>Satu kalimat: untuk apa dan hasilnya.</p><a class="link" href="https://contoh.com/1">Lihat proyek</a></figcaption>
+    </figure>
+
+    <figure class="karya" data-rasio="lebar" data-tag="web">
+      <div class="gambar ph"></div>
+      <figcaption><h3>Judul Proyek Web</h3><p>Satu kalimat: untuk apa dan hasilnya.</p><a class="link" href="https://contoh.com/2">Lihat proyek</a></figcaption>
+    </figure>
+
+    <figure class="karya" data-rasio="kotak" data-tag="desain branding">
+      <div class="gambar ph"></div>
+      <figcaption><h3>Judul Logo atau Branding</h3><p>Satu kalimat: untuk apa dan hasilnya.</p><a class="link" href="https://contoh.com/3">Lihat proyek</a></figcaption>
+    </figure>
+
+    <figure class="karya" data-rasio="tinggi" data-tag="poster">
+      <div class="gambar ph"></div>
+      <figcaption><h3>Judul Poster Kedua</h3><p>Satu kalimat: untuk apa dan hasilnya.</p><a class="link" href="https://contoh.com/4">Lihat proyek</a></figcaption>
+    </figure>
+
+    <figure class="karya" data-rasio="lebar" data-tag="web desain">
+      <div class="gambar ph"></div>
+      <figcaption><h3>Judul Desain Antarmuka</h3><p>Satu kalimat: untuk apa dan hasilnya.</p><a class="link" href="https://contoh.com/5">Lihat proyek</a></figcaption>
+    </figure>
+
+    <figure class="karya" data-rasio="poster" data-tag="desain">
+      <div class="gambar ph"></div>
+      <figcaption><h3>Judul Desain Lain</h3><p>Satu kalimat: untuk apa dan hasilnya.</p><a class="link" href="https://contoh.com/6">Lihat proyek</a></figcaption>
+    </figure>
+
+  </div>
+  <footer class="web-only">Terbuka untuk magang. Hubungi lewat email di bagian CV.</footer>
+</div>
+</section>
+
+<!-- ================== QR CODE (placeholder) ==================
+     Setelah situs online: buat QR dari alamat situsmu di generator QR mana pun,
+     simpan sebagai gambar/qr.png, lalu ganti <svg class="qr">...</svg> dengan:
+       <img class="qr" src="gambar/qr.png" alt="QR Code portofolio"> -->
+<dialog id="dlg-qr" class="web-only" aria-label="QR Code portofolio">
+  <h3>Bagikan portofolio</h3>
+  <svg class="qr" viewBox="0 0 29 29" role="img" aria-label="Placeholder QR Code"><rect width="29" height="29" fill="#fff"/><g fill="none" stroke="#1C2F2F"><rect x="3.5" y="3.5" width="6" height="6"/><rect x="19.5" y="3.5" width="6" height="6"/><rect x="3.5" y="19.5" width="6" height="6"/></g><g fill="#1C2F2F"><rect x="5" y="5" width="3" height="3"/><rect x="21" y="5" width="3" height="3"/><rect x="5" y="21" width="3" height="3"/><rect x="12" y="4" width="2" height="2"/><rect x="12" y="8" width="3" height="2"/><rect x="4" y="13" width="2" height="2"/><rect x="9" y="14" width="3" height="2"/><rect x="15" y="12" width="2" height="3"/><rect x="19" y="15" width="3" height="2"/><rect x="24" y="13" width="2" height="2"/><rect x="14" y="19" width="3" height="3"/><rect x="20" y="21" width="2" height="3"/><rect x="24" y="22" width="2" height="2"/><rect x="12" y="24" width="2" height="2"/></g></svg>
+  <p id="qr-url"></p>
+  <button class="btn isi" type="button" id="btn-salin">Salin tautan</button>
+  <button class="btn" type="button" id="btn-tutup">Tutup</button>
+</dialog>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var root=document.documentElement;
+
+  /* Tema terang / gelap */
+  var bt=$('btn-tema');
+  function tandai(){bt.setAttribute('aria-pressed',root.dataset.tema==='gelap')}
+  tandai();
+  bt.addEventListener('click',function(){
+    root.dataset.tema=root.dataset.tema==='gelap'?'terang':'gelap';
+    try{localStorage.setItem('tema',root.dataset.tema)}catch(e){}
+    tandai();
+  });
+
+  /* QR Code */
+  var dlg=$('dlg-qr'),alamat=location.href.split('#')[0];
+  $('qr-url').textContent=alamat;
+  $('btn-qr').addEventListener('click',function(){dlg.showModal()});
+  $('btn-tutup').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  $('btn-salin').addEventListener('click',function(){
+    var b=this;
+    try{navigator.clipboard.writeText(alamat).then(function(){b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin tautan'},1500)})}catch(e){}
+  });
+
+  /* Simpan PDF: cv | porto | semua */
+  var det=document.querySelector('.ekspor');
+  [].forEach.call(document.querySelectorAll('.menu button'),function(b){
+    b.addEventListener('click',function(){
+      det.open=false;
+      document.body.dataset.mode=b.dataset.mode;
+      window.print();
+    });
+  });
+  window.addEventListener('afterprint',function(){delete document.body.dataset.mode});
+
+  /* Logo software: bila gambar gagal dimuat, tampilkan inisial */
+  [].forEach.call(document.querySelectorAll('.app img'),function(im){
+    function gagal(){var x=document.createElement('span');x.className='ini';x.textContent=im.parentNode.dataset.nama.slice(0,2);im.replaceWith(x)}
+    im.addEventListener('error',gagal);
+    if(im.complete&&im.naturalWidth===0)gagal();
+  });
+
+  /* Filter portofolio + chip tag otomatis dari data-tag */
+  var items=[].slice.call(document.querySelectorAll('.karya[data-tag]'));
+  var box=$('filter'),tags=[];
+  function nama(t){return t.replace(/-/g,' ')}
+  items.forEach(function(it){
+    var ul=document.createElement('ul');ul.className='tag';
+    it.dataset.tag.split(/\s+/).filter(Boolean).forEach(function(t){
+      if(tags.indexOf(t)<0)tags.push(t);
+      var li=document.createElement('li');li.textContent=nama(t);ul.appendChild(li);
+    });
+    it.querySelector('p').after(ul);
+  });
+  function buat(label,val){
+    var b=document.createElement('button');b.type='button';b.textContent=label;
+    b.setAttribute('aria-pressed',val===''?'true':'false');
+    b.addEventListener('click',function(){
+      [].forEach.call(box.children,function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      items.forEach(function(it){
+        var ok=val===''||it.dataset.tag.split(/\s+/).indexOf(val)>-1;
+        it.classList.toggle('sembunyi',!ok);
+      });
+    });
+    box.appendChild(b);
+  }
+  buat('Semua','');
+  tags.sort().forEach(function(t){buat(nama(t),t)});
+})();
+</script>
+</body>
+</html>
