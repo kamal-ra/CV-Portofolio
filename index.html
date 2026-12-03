@@ -53,13 +53,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .print-only{display:none}
 
 /* ===== 3. TOMBOL ===== */
-.btn{display:inline-block;font:600 .95rem var(--f-body);padding:.6rem 1.2rem;border-radius:6px;border:2px solid currentColor;background:transparent;color:var(--hero-text);text-decoration:none;cursor:pointer;list-style:none}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--f-body);padding:.6rem 1.2rem;border-radius:6px;border:2px solid currentColor;background:transparent;color:var(--hero-text);text-decoration:none;cursor:pointer;list-style:none}
 .btn::-webkit-details-marker{display:none}
 .btn.isi{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
 .btn:hover{background:var(--hov-bg);border-color:var(--hov-bg);color:var(--hov-fg)}
+.btn svg,.ikon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tautan{display:inline-flex;font:600 .95rem var(--f-body);color:var(--hero-text);background:none;border:0;padding:.3rem 0;text-decoration:underline;text-underline-offset:5px;cursor:pointer;list-style:none}
+.tautan::-webkit-details-marker{display:none}
+.tautan:hover{color:var(--hov-bg)}
 .ikon{width:42px;height:42px;border-radius:50%;border:2px solid currentColor;background:transparent;color:var(--hero-text);display:grid;place-items:center;cursor:pointer;padding:0}
 .ikon:hover{background:var(--hov-bg);border-color:var(--hov-bg);color:var(--hov-fg)}
-.ikon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ikon svg{width:20px;height:20px}
 html[data-tema="gelap"] .i-bulan,html:not([data-tema="gelap"]) .i-matahari{display:none}
 
 /* ===== 4. HERO (jadi kop CV saat dicetak) ===== */
@@ -68,12 +72,18 @@ html[data-tema="gelap"] .i-bulan,html:not([data-tema="gelap"]) .i-matahari{displ
 .dekor::before{content:"";position:absolute;right:-110px;top:-100px;width:380px;height:380px;border-radius:50%;background:var(--circle)}
 .dekor::after{content:"";position:absolute;right:-170px;top:-160px;width:500px;height:500px;border-radius:50%;border:1.5px solid var(--ring)}
 .alat{position:absolute;top:1rem;right:1rem;z-index:4;display:flex;gap:.5rem}
-.hero-isi{position:relative;z-index:3;max-width:1000px;margin:0 auto;display:flex;gap:2rem;align-items:center}
-.foto{width:128px;height:128px;border-radius:14px;object-fit:cover;flex:none;border:3px solid var(--foto-border)}
-h1{font:800 clamp(2.2rem,6vw,3.8rem)/1.05 var(--f-head);margin:0;max-width:14ch}
-.jabatan{margin:.8rem 0 1.5rem;font-size:1.1rem;max-width:42ch;color:var(--hero-muted)}
-.aksi{display:flex;flex-wrap:wrap;gap:.6rem}
-@media (max-width:560px){.hero-isi{flex-direction:column;align-items:flex-start}}
+/* Susunan: foto (kiri) + nama (kanan) di baris 1, tombol di baris 2 dan sejajar tepi kiri foto */
+.hero-isi{position:relative;z-index:3;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:1.75rem 2rem;align-items:center}
+.foto{display:block;width:152px;aspect-ratio:3/4;height:auto;border-radius:14px;object-fit:cover;object-position:center 20%;border:3px solid var(--foto-border)}
+h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.05 var(--f-head);margin:0;max-width:20ch}
+.jabatan{margin:.8rem 0 0;font-size:1.1rem;max-width:42ch;color:var(--hero-muted)}
+.aksi-blok{grid-column:1/-1;display:grid;gap:.9rem;justify-items:start}
+.aksi{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.aksi.kecil{gap:1.5rem}
+@media (max-width:560px){
+  .hero-isi{grid-template-columns:1fr}
+  .foto{width:120px}
+}
 .ekspor{position:relative}
 .ekspor summary::after{content:" \25BE"}
 .menu{position:absolute;top:calc(100% + .4rem);left:0;min-width:230px;background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:.4rem;display:grid;gap:.15rem}
@@ -130,7 +140,8 @@ h2{font:700 1.3rem var(--f-head);margin:0 0 1rem;padding-bottom:.4rem;border-bot
 .tag li{border:1px solid var(--line2);color:var(--muted);padding:0 .5rem;border-radius:4px;font-size:.8rem}
 .link{font-weight:600;font-size:.92rem}
 @media screen{.karya.sembunyi{display:none}}
-footer{margin-top:2rem;color:var(--muted);font-size:.9rem}
+.cta-akhir{margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--line2)}
+.cta-akhir p{font:700 1.3rem var(--f-head);margin:0 0 .9rem}
 
 /* ===== TOOLS (logo; nama muncul saat hover) ===== */
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;list-style:none;margin:0;padding:0}
@@ -148,33 +159,50 @@ dialog::backdrop{background:rgba(14,26,26,.7)}
 dialog h3{font:700 1.2rem var(--f-head);margin:0 0 .8rem}
 .qr{width:220px;height:220px;display:block;margin:0 auto .8rem;border-radius:8px;background:#fff}
 dialog p{margin:.2rem 0 1rem;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
-dialog .btn{color:var(--text);margin:0 .2rem}
+dialog .btn{color:var(--text);margin:0 .2rem;display:inline-block}
 dialog .btn.isi{color:var(--btn-fg)}
 
-/* ===== 8. VERSI CETAK / PDF (A4) ===== */
+/* ===== 8. VERSI CETAK / PDF (A4) =====
+   Prinsip: tanpa grid. Kolom samping dibuat "mengambang" (float) dan pita warnanya
+   digambar di latar kontainer, jadi tetap rapi walau CV berlanjut ke halaman 2.
+   Bila isi meluber, kecilkan --skala (mis. 0.92) atau sembunyikan item dengan data-cetak="sembunyi". */
 @page{size:A4;margin:10mm}
 @media print{
-  body{background:#fff;font-size:9.5pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hero{background:none;color:var(--text);padding:5mm 0;border-top:3mm solid var(--accent)}
-  .dekor,.alat,.aksi,.web-only,dialog,[data-cetak="sembunyi"]{display:none!important}
+  html{--skala:1}
+  body{zoom:var(--skala);background:#fff;font-size:9pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dekor,.alat,.web-only,dialog,[data-cetak="sembunyi"]{display:none!important}
   .print-only{display:block}
-  .hero-isi{max-width:none;gap:6mm}
-  .foto{width:30mm;height:30mm;border:.8mm solid var(--accent);border-radius:3mm}
-  h1{font-size:23pt;max-width:none}
-  .jabatan{font-size:10.5pt;margin:1.5mm 0 0;max-width:none}
-  #cv{margin:0;padding:0;max-width:none}
-  .halaman{grid-template-columns:56mm 1fr;border:0;border-radius:0;background:none}
-  .samping{background:#F0EFE0;border:0;padding:5mm}
-  .utama{padding:0 0 0 7mm}
-  h2{font-size:11pt;margin-bottom:2.5mm;break-after:avoid}
-  .blok{margin-bottom:4.5mm}
-  .item{margin-bottom:3mm;break-inside:avoid;max-width:none}
   a{color:var(--text);text-decoration:none}
   .link::after{content:" (" attr(href) ")";font-weight:400;font-size:8pt;color:var(--muted);word-break:break-all}
+
+  /* Kop: foto potret + nama, sejajar tengah */
+  .hero{background:none;color:var(--text);padding:4mm 0;border-top:2.5mm solid var(--accent);break-after:avoid}
+  .hero-isi{max-width:none;grid-template-columns:auto 1fr;gap:6mm;align-items:center}
+  .foto{width:24mm;border:.7mm solid var(--accent);border-radius:2.5mm}
+  h1{font-size:21pt;max-width:none}
+  .jabatan{font-size:10pt;margin:1.5mm 0 0;max-width:none}
+
+  /* CV: samping (float) + utama, pita latar menyambung antar halaman */
+  #cv{margin:0;padding:0;max-width:none}
+  .halaman{display:flow-root;border:0;border-radius:0;background:linear-gradient(90deg,#F0EFE0 0 56mm,transparent 56mm)}
+  .samping{float:left;width:56mm;padding:4mm;border:0}
+  .utama{margin-left:56mm;padding:0 0 0 6mm}
+  h2{font-size:10.5pt;margin-bottom:2mm;padding-bottom:1mm;break-after:avoid}
+  .samping h2{font-size:10pt}
+  .blok{margin-bottom:3.5mm}
+  .samping .blok{break-inside:avoid}
+  .item{margin-bottom:2.5mm;break-inside:avoid;max-width:none}
+  .poin{margin-top:.8mm;padding-left:4mm}
+  .poin li{margin-bottom:.4mm}
+  .daftar li{margin-bottom:1.2mm}
+  .chip li{padding:0 1.8mm;font-size:8.5pt}
+
+  /* Tools: logo + nama di bawahnya (tidak ada hover di kertas) */
   .apps{grid-template-columns:repeat(3,1fr);gap:2.5mm 1.5mm}
   .app{aspect-ratio:auto;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1mm}
   .app img,.app .ini{width:9mm;height:9mm;padding:1.3mm;background:var(--tile);border:.2mm solid var(--line2);border-radius:1.5mm;display:grid;place-items:center}
   .app::after,.app:nth-child(4n+1)::after,.app:nth-child(4n)::after{position:static;transform:none;opacity:1;background:none;color:var(--muted);font-size:6.5pt;padding:0;white-space:normal;text-align:center;line-height:1.2}
+
   /* Mode cetak: default = CV saja. Tombol "Simpan PDF" mengatur data-mode di <body>. */
   #portofolio{display:none}
   body[data-mode="porto"] #cv{display:none}
@@ -182,22 +210,6 @@ dialog .btn.isi{color:var(--btn-fg)}
   body[data-mode="semua"] #portofolio{break-before:page}
   #portofolio h2{font-size:14pt}
   .galeri{column-count:2}
-  /* Pemadatan agar kop + CV muat 1 halaman A4 */
-  body{font-size:9pt;line-height:1.35}
-  .hero{padding:4mm 0;border-top-width:2.5mm;break-after:avoid}
-  .foto{width:26mm;height:26mm}
-  h1{font-size:21pt}
-  .jabatan{font-size:10pt}
-  .halaman{break-inside:auto}
-  .samping{padding:4mm}
-  .blok{margin-bottom:3.5mm}
-  .item{margin-bottom:2.5mm}
-  h2{font-size:10.5pt;margin-bottom:2mm;padding-bottom:1mm}
-  .samping h2{font-size:10pt}
-  .poin{margin-top:.8mm;padding-left:4mm}
-  .poin li{margin-bottom:.4mm}
-  .daftar li{margin-bottom:1.2mm}
-  .chip li{padding:0 1.8mm;font-size:8.5pt}
 }
 </style>
 </head>
@@ -217,15 +229,25 @@ dialog .btn.isi{color:var(--btn-fg)}
   </div>
 
   <div class="hero-isi">
-    <!-- Ganti src dengan fotomu, misalnya src="gambar/foto.jpg" -->
+    <!-- FOTO: potret rasio 3:4 (mis. 900x1200 px). Ganti file di gambar/foto.png -->
     <img class="foto" alt="Foto Muhammad Kamaluddin Rahmat" src="gambar/foto.png">
-    <div>
+    <div class="nama">
       <h1>Muhammad Kamaluddin Rahmat</h1>
       <p class="jabatan">Mahasiswa Komunikasi dan Penyiaran Islam.</p>
-      <div class="aksi web-only">
-        <a class="btn isi" href="#portofolio">Lihat portofolio</a>
+    </div>
+    <div class="aksi-blok web-only">
+      <div class="aksi">
+        <a class="btn isi" href="https://wa.me/6281318054718?text=Halo%20Kamal%2C%20saya%20melihat%20CV%20dan%20portofolio%20Anda.%20Boleh%20kita%20berdiskusi%3F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Hubungi via WhatsApp
+        </a>
+        <a class="btn" href="https://instagram.com/mkamal.r" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>Instagram
+        </a>
+      </div>
+      <div class="aksi kecil">
+        <a class="tautan" href="#portofolio">Lihat portofolio</a>
         <details class="ekspor">
-          <summary class="btn">Simpan PDF</summary>
+          <summary class="tautan">Simpan PDF</summary>
           <div class="menu">
             <button type="button" data-mode="cv">CV saja</button>
             <button type="button" data-mode="porto">Portofolio saja</button>
@@ -247,7 +269,8 @@ dialog .btn.isi{color:var(--btn-fg)}
     <ul class="daftar">
       <li>Kabupaten Sukabumi, Jawa Barat</li>
       <li class="print-only">081318054718</li>
-      <li><a href="https://wa.me/081318054718">WhatsApp</a></li>
+      <li><a href="https://wa.me/6281318054718">WhatsApp</a></li>
+      <li><a href="https://instagram.com/mkamal.r">Instagram: @mkamal.r</a></li>
       <li><a href="https://www.linkedin.com/in/kamalra">linkedin.com/in/kamalra</a></li>
       <!-- <li><a href="https://github.com/username">github.com/username</a></li> -->
     </ul>
@@ -298,7 +321,7 @@ dialog .btn.isi{color:var(--btn-fg)}
       <li>AI dan Otomasi dengan n8n (MySkill.id)</li>
       <li>AI Agent dengan Claude AI (MySkill.id)</li>
       <li>Claude 101</li>
-      <a class="link" href="https://www.linkedin.com/in/kamalra/details/certifications/" target="_blank">Selengkapnya</a>
+      <li data-cetak="sembunyi"><a class="link" href="https://www.linkedin.com/in/kamalra/details/certifications/" target="_blank" rel="noopener">Selengkapnya</a></li>
     </ul>
   </section>
 </aside>
@@ -309,7 +332,8 @@ dialog .btn.isi{color:var(--btn-fg)}
     <p>Mahasiswa Komunikasi dan Penyiaran Islam yang berpengalaman memimpin Media dan Pers kampus: memproduksi konten, meliput acara, dan mengelola situs web serta media sosial resmi. Memiliki minat pada pengembangan media dan teknologi digital, dan tengah belajar secara mandiri di bidang pengembangan web, otomasi AI, dan pemasaran digital.</p>
   </section>
 
-  <!-- PENGALAMAN: salin satu <article class="item"> utuh untuk menambah. Tulis hasil dengan angka bila ada. -->
+  <!-- PENGALAMAN: salin satu <article class="item"> utuh untuk menambah.
+       Semua item harus berada di DALAM satu <section class="blok"> ... </section>. -->
   <section class="blok">
     <h2>Pengalaman</h2>
 
@@ -369,22 +393,21 @@ dialog .btn.isi{color:var(--btn-fg)}
         <li>Mengelola website dan media sosial perusahaan siswa.</li>
       </ul>
     </article>
-    
   </section>
 
   <section class="blok">
-    <h2>Pendidikan & Pelatihan</h2>
+    <h2>Pendidikan &amp; Pelatihan</h2>
     <article class="item">
       <header><h3>S1 Komunikasi dan Penyiaran Islam</h3><span class="waktu">2022 - 2027</span></header>
       <p class="meta">Institut Muslim Cendekia (IMC)</p>
     </article>
-    
+
     <article class="item">
       <header><h3>Matematika dan Ilmu Pengetahuan Alam</h3><span class="waktu">2018 - 2021</span></header>
       <p class="meta">SMA Negeri 1 Cisarua (Smancis)</p>
       <ul class="poin">
         <li>Juara 2 OSN Komputer Tingkat Kabupaten Bandung Barat Tahun 2019</li>
-        <li>Mewakili Kab. Bandung Barat pada OSN Komputer Tingkat Provinsi Tahun 2019 & 2020</li>
+        <li>Mewakili Kab. Bandung Barat pada OSN Komputer Tingkat Provinsi Tahun 2019 &amp; 2020</li>
       </ul>
     </article>
 
@@ -392,10 +415,9 @@ dialog .btn.isi{color:var(--btn-fg)}
       <header><h3>JA Company Program (Camp)</h3><span class="waktu">Juli 2019</span></header>
       <p class="meta">Prestasi Junior Indonesia</p>
       <ul class="poin">
-        <li>Mempelajari berbagai aspek fundamental dalam menjalankan bisnis, seperti: manajemen bisnis, keuangan, pemasaran, produksi, kepemimpinan, etika & tanggung jawab, hingga  kerjasama dan pentingnya berinovasi dalam dunia bisnis.</li>
+        <li>Mempelajari berbagai aspek fundamental dalam menjalankan bisnis, seperti: manajemen bisnis, keuangan, pemasaran, produksi, kepemimpinan, etika &amp; tanggung jawab, hingga kerjasama dan pentingnya berinovasi dalam dunia bisnis.</li>
       </ul>
     </article>
-    
   </section>
 </div>
 
@@ -422,9 +444,9 @@ dialog .btn.isi{color:var(--btn-fg)}
 
     <figure class="karya" data-rasio="poster" data-tag="video voiceover">
       <div class="gambar ph"></div>
-      <figcaption><h3>News Video Reels | Minanews</h3><p>Editing video berita menggunakan voice over bahasa arab dengan format Reel Instagram</p><a class="link" href="https://contoh.com/1">Lihat proyek</a></figcaption>
+      <figcaption><h3>News Video Reels | Minanews</h3><p>Editing video berita menggunakan voice over bahasa Arab dengan format Reel Instagram</p><a class="link" href="https://contoh.com/1">Lihat proyek</a></figcaption>
     </figure>
-    
+
     <figure class="karya" data-rasio="poster" data-tag="poster desain">
       <div class="gambar ph"></div>
       <figcaption><h3>Judul Poster</h3><p>Satu kalimat: untuk apa dan hasilnya.</p><a class="link" href="https://contoh.com/1">Lihat proyek</a></figcaption>
@@ -456,17 +478,25 @@ dialog .btn.isi{color:var(--btn-fg)}
     </figure>
 
   </div>
-  <footer class="web-only">Terbuka untuk magang. Hubungi lewat email di bagian CV.</footer>
+
+  <div class="cta-akhir web-only">
+    <p>Terbuka untuk magang. Mari berdiskusi.</p>
+    <div class="aksi">
+      <a class="btn isi" href="https://wa.me/6281318054718?text=Halo%20Kamal%2C%20saya%20melihat%20CV%20dan%20portofolio%20Anda.%20Boleh%20kita%20berdiskusi%3F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Hubungi via WhatsApp
+      </a>
+      <a class="btn" href="https://instagram.com/mkamal.r" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>Instagram
+      </a>
+    </div>
+  </div>
 </div>
 </section>
 
-<!-- ================== QR CODE (placeholder) ==================
-     Setelah situs online: buat QR dari alamat situsmu di generator QR mana pun,
-     simpan sebagai gambar/qr.png, lalu ganti <svg class="qr">...</svg> dengan:
-       <img class="qr" src="gambar/qr.png" alt="QR Code portofolio"> -->
+<!-- ================== QR CODE ==================
+     Setelah situs online: buat QR dari alamat situsmu, simpan sebagai gambar/qr.png -->
 <dialog id="dlg-qr" class="web-only" aria-label="QR Code portofolio">
   <h3>Bagikan portofolio</h3>
-  <!-- <svg class="qr" viewBox="0 0 29 29" role="img" aria-label="Placeholder QR Code"><rect width="29" height="29" fill="#fff"/><g fill="none" stroke="#1C2F2F"><rect x="3.5" y="3.5" width="6" height="6"/><rect x="19.5" y="3.5" width="6" height="6"/><rect x="3.5" y="19.5" width="6" height="6"/></g><g fill="#1C2F2F"><rect x="5" y="5" width="3" height="3"/><rect x="21" y="5" width="3" height="3"/><rect x="5" y="21" width="3" height="3"/><rect x="12" y="4" width="2" height="2"/><rect x="12" y="8" width="3" height="2"/><rect x="4" y="13" width="2" height="2"/><rect x="9" y="14" width="3" height="2"/><rect x="15" y="12" width="2" height="3"/><rect x="19" y="15" width="3" height="2"/><rect x="24" y="13" width="2" height="2"/><rect x="14" y="19" width="3" height="3"/><rect x="20" y="21" width="2" height="3"/><rect x="24" y="22" width="2" height="2"/><rect x="12" y="24" width="2" height="2"/></g></svg> -->
   <img class="qr" src="gambar/qr.png" alt="QR Code portofolio">
   <p id="qr-url"></p>
   <button class="btn isi" type="button" id="btn-salin">Salin tautan</button>
@@ -510,7 +540,7 @@ dialog .btn.isi{color:var(--btn-fg)}
   });
   window.addEventListener('afterprint',function(){delete document.body.dataset.mode});
 
-  /* Logo software: bila gambar gagal dimuat, tampilkan inisial */
+  /* Logo tools: bila gambar gagal dimuat, tampilkan inisial */
   [].forEach.call(document.querySelectorAll('.app img'),function(im){
     function gagal(){var x=document.createElement('span');x.className='ini';x.textContent=im.parentNode.dataset.nama.slice(0,2);im.replaceWith(x)}
     im.addEventListener('error',gagal);
