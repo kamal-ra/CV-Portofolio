@@ -143,6 +143,17 @@ h2{font:700 1.3rem var(--f-head);margin:0 0 1rem;padding-bottom:.4rem;border-bot
 .cta-akhir{margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--line2)}
 .cta-akhir p{font:700 1.3rem var(--f-head);margin:0 0 .9rem}
 
+/* ===== SHOWCASE: embed Canva (hanya web, tidak tercetak) ===== */
+.showcase{margin:0 0 3.5rem}
+.sub{font:700 1.5rem var(--f-head);margin:0 0 .4rem}
+.embed-canva{border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--surface)}
+.embed-canva > div{margin:0!important}
+.embed-canva iframe.canva-frame{display:block;width:100%;aspect-ratio:var(--r,16/9);border:0}
+.embed-canva a{display:block;padding:.6rem .9rem;font-size:.85rem}
+.embed-canva .tempel{aspect-ratio:16/9;display:grid;place-items:center;padding:1.5rem;text-align:center;color:var(--muted);background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 8px,transparent 8px 16px),var(--ph1)}
+.embed-canva:has(iframe,.canva-embed) .tempel{display:none}
+.embed-ket{margin:.7rem 0 0;font-size:.92rem;color:var(--muted)}
+  
 /* ===== TOOLS (logo; nama muncul saat hover) ===== */
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;list-style:none;margin:0;padding:0}
 .app{position:relative;aspect-ratio:1;border-radius:8px;background:var(--tile);border:1px solid var(--line2);display:grid;place-items:center}
@@ -463,7 +474,30 @@ dialog .btn.isi{color:var(--btn-fg)}
 <section id="portofolio">
 <div class="wadah">
   <h2>Portofolio</h2>
-  <p class="intro">Poster, desain, dan proyek web yang pernah kukerjakan.</p>
+  <p class="intro">Karya-karya dan proyek yang pernah saya kerjakan.</p>
+  
+    <!-- ===== SHOWCASE: slide Canva (tidak ikut tercetak) ===== -->
+  <div class="showcase web-only">
+    <h3 class="sub">Portfolio Deck</h3>
+    <p class="intro">Ringkasan karya dalam bentuk slide. Geser untuk membaca, atau buka layar penuh.</p>
+    <div class="embed-canva">
+      <div class="tempel">Tempel kode embed dari Canva di bawah komentar ini.</div>
+      <!-- CARA A (disarankan): tempel HTML embed code dari Canva tepat di bawah baris ini -->
+      <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+ padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+    src="https://www.canva.com/design/DAHcmMQpKs8/_kXSuox4aB6mLyKCHDoApA/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+  </iframe>
+</div>
+      <!-- CARA B (alternatif): hapus tanda komentar, ganti ID/TOKEN dengan link Canva-mu
+      <iframe class="canva-frame" loading="lazy" title="Portfolio Deck" allowfullscreen allow="fullscreen"
+              src="https://www.canva.com/design/ID/TOKEN/view?embed"></iframe> -->
+    </div>
+    <p class="embed-ket">Slide tidak tampil? <a href="https://www.canva.com/design/GANTI/GANTI/view" target="_blank" rel="noopener">Buka di Canva</a></p>
+  </div>
+
+  <h3 class="sub">Galeri</h3>
   <div id="filter" class="web-only" aria-label="Filter portofolio"></div>
 
   <div class="galeri">
