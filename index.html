@@ -139,6 +139,7 @@ h2{font:700 1.3rem var(--f-head);margin:0 0 1rem;padding-bottom:.4rem;border-bot
 .tag{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.45rem 0;padding:0}
 .tag li{border:1px solid var(--line2);color:var(--muted);padding:0 .5rem;border-radius:4px;font-size:.8rem}
 .link{font-weight:600;font-size:.92rem}
+.link[href="#"]{display:none}
 @media screen{.karya.sembunyi{display:none}}
 .cta-akhir{margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--line2)}
 .cta-akhir p{font:700 1.3rem var(--f-head);margin:0 0 .9rem}
@@ -219,8 +220,22 @@ dialog .btn.isi{color:var(--btn-fg)}
   body[data-mode="porto"] #cv{display:none}
   body[data-mode="porto"] #portofolio,body[data-mode="semua"] #portofolio{display:block;background:none;padding:0}
   body[data-mode="semua"] #portofolio{break-before:page}
-  #portofolio h2{font-size:14pt}
-  .galeri{column-count:2}
+    
+  /* Portofolio di kertas: grid 3 kolom, kotak seragam (rapi, tanpa celah kosong) */
+  html{--rasio-cetak:5/4}   /* ubah: 1/1 (persegi), 4/3 (lebar), 3/4 (potret) */
+  #portofolio h2{font-size:14pt;margin-bottom:1.5mm}
+  #portofolio .intro{font-size:9pt;margin:0 0 4mm;max-width:none}
+  .sub{display:none}
+  .galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm 4mm;column-count:auto}
+  .karya{margin:0;break-inside:avoid}
+  .galeri .gambar{aspect-ratio:var(--rasio-cetak);height:auto;border-radius:1.5mm}
+  .karya h3{font-size:8.5pt;margin:1.5mm 0 .5mm}
+  .karya p{font-size:7.5pt;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .tag{margin:1mm 0}
+  .tag li{font-size:6.5pt;padding:0 1.2mm}
+  .karya .link{font-size:7.5pt;text-decoration:underline;color:var(--link)}
+  .karya .link::after{content:none}
+  
 }
 </style>
 </head>
@@ -491,7 +506,7 @@ dialog .btn.isi{color:var(--btn-fg)}
       <iframe class="canva-frame" loading="lazy" title="Portfolio Deck" allowfullscreen allow="fullscreen"
               src="https://www.canva.com/design/ID/TOKEN/view?embed"></iframe> -->
     </div>
-    <p class="embed-ket">Slide tidak tampil? <a href="https://www.canva.com/design/GANTI/GANTI/view" target="_blank" rel="noopener">Buka di Canva</a></p>
+    <p class="embed-ket">Slide tidak tampil? <a href="https://www.canva.com/design/DAHcmMQpKs8/_kXSuox4aB6mLyKCHDoApA/view" target="_blank" rel="noopener">Buka di Canva</a></p>
   </div>
   
   <h2>Portofolio</h2>
